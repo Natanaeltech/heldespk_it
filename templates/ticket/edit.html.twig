@@ -1,19 +1,19 @@
 {% extends "base.html.twig" %}
 
-{% block title %}Edit Ticket - Heldespk IT{% endblock %}
+{% block title %}Modifier le ticket - Heldespk IT{% endblock %}
 
 {% block body %}
 <div class="row justify-content-center">
     <div class="col-lg-9">
         <section class="surface-card form-shell p-4 p-lg-5">
             <header class="section-header mb-4">
-                <h1>Edit Ticket #{{ ticket.id }}</h1>
-                <p>Update details, priority, and status to keep the workflow accurate.</p>
+                <h1>Modifier le ticket #{{ ticket.id }}</h1>
+                <p>Mettez a jour les details, la priorite et le statut.</p>
             </header>
 
             <form method="POST" class="d-grid gap-3">
                 <div>
-                    <label for="title" class="form-label">Title</label>
+                    <label for="title" class="form-label">Titre</label>
                     <input type="text" class="form-control" id="title" name="title" value="{{ ticket.title }}" required>
                 </div>
 
@@ -24,26 +24,26 @@
 
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label for="priority" class="form-label">Priority</label>
+                        <label for="priority" class="form-label">Priorite</label>
                         <select class="form-select" id="priority" name="priority">
-                            <option value="low" {% if ticket.priority == 'low' %}selected{% endif %}>Low</option>
-                            <option value="normal" {% if ticket.priority == 'normal' %}selected{% endif %}>Normal</option>
-                            <option value="high" {% if ticket.priority == 'high' %}selected{% endif %}>High</option>
+                            <option value="low" {% if ticket.priority == 'low' %}selected{% endif %}>Basse</option>
+                            <option value="normal" {% if ticket.priority == 'normal' %}selected{% endif %}>Normale</option>
+                            <option value="high" {% if ticket.priority == 'high' %}selected{% endif %}>Haute</option>
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label for="status" class="form-label">Status</label>
+                        <label for="status" class="form-label">Statut</label>
                         <select class="form-select" id="status" name="status">
-                            <option value="open" {% if ticket.status == 'open' %}selected{% endif %}>Open</option>
-                            <option value="in_progress" {% if ticket.status == 'in_progress' %}selected{% endif %}>In Progress</option>
-                            <option value="closed" {% if ticket.status == 'closed' %}selected{% endif %}>Closed</option>
+                            <option value="open" {% if ticket.status == 'open' %}selected{% endif %}>Ouvert</option>
+                            <option value="in_progress" {% if ticket.status == 'in_progress' %}selected{% endif %}>En cours</option>
+                            <option value="closed" {% if ticket.status == 'closed' %}selected{% endif %}>Ferme</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="d-flex flex-wrap gap-2 pt-2">
-                    <button type="submit" class="btn btn-brand">Save Changes</button>
-                    <a href="{{ path('app_ticket_show', {id: ticket.id}) }}" class="btn btn-soft">Cancel</a>
+                    <button type="submit" class="btn btn-brand">Enregistrer</button>
+                    <a href="{{ path('app_ticket_show', {id: ticket.id}) }}" class="btn btn-soft">Annuler</a>
                 </div>
             </form>
         </section>

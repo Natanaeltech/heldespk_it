@@ -1,36 +1,36 @@
 {% extends "base.html.twig" %}
 
-{% block title %}Home - Heldespk IT{% endblock %}
+{% block title %}Accueil - Heldespk IT{% endblock %}
 
 {% block body %}
 <section class="surface-card p-4 p-lg-5 mb-4">
     <div class="row g-4 align-items-center">
         <div class="col-lg-8">
-            <p class="text-uppercase small fw-semibold text-secondary mb-2">Ticket Platforme</p>
-            <h1 class="mb-3">Handle support requests with clear workflow and faster response.</h1>
+            <p class="text-uppercase small fw-semibold text-secondary mb-2">Plateforme de tickets</p>
+            <h1 class="mb-3">Gerez les demandes de support avec un flux clair et des reponses plus rapides.</h1>
             <p class="muted-label mb-4">
-                Create tickets, track progress, collaborate with technicians, and keep every update in one place.
+                Creez des tickets, suivez leur progression, collaborez avec les techniciens et centralisez toutes les mises a jour.
             </p>
             <div class="d-flex flex-wrap gap-2">
                 {% if app.user %}
-                    <a class="btn btn-brand" href="{{ path('app_ticket_index') }}">Open My Tickets</a>
-                    <a class="btn btn-soft" href="{{ path('app_ticket_create') }}">Create Ticket</a>
+                    <a class="btn btn-brand" href="{{ path('app_ticket_index') }}">Ouvrir mes tickets</a>
+                    <a class="btn btn-soft" href="{{ path('app_ticket_create') }}">Creer un ticket</a>
                 {% else %}
-                    <a class="btn btn-brand" href="{{ path('app_login') }}">Login</a>
-                    <a class="btn btn-soft" href="{{ path('app_register') }}">Create Account</a>
+                    <a class="btn btn-brand" href="{{ path('app_login') }}">Connexion</a>
+                    <a class="btn btn-soft" href="{{ path('app_register') }}">Creer un compte</a>
                 {% endif %}
             </div>
         </div>
         <div class="col-lg-4">
             <div class="metric-card mb-3">
-                <p class="metric-label">Platform Scope</p>
+                <p class="metric-label">Disponibilite</p>
                 <p class="metric-value">24/7</p>
-                <p class="mb-0 muted-label">Ticket visibility for users, technicians and admins.</p>
+                <p class="mb-0 muted-label">Visibilite des tickets pour les utilisateurs, techniciens et admins.</p>
             </div>
             <div class="metric-card">
-                <p class="metric-label">Workflow</p>
-                <p class="metric-value">3 Roles</p>
-                <p class="mb-0 muted-label">Client, technician and administrator role separation.</p>
+                <p class="metric-label">Organisation</p>
+                <p class="metric-value">3 roles</p>
+                <p class="mb-0 muted-label">Separation claire entre client, technicien et administrateur.</p>
             </div>
         </div>
     </div>
@@ -40,16 +40,16 @@
     <section class="row g-3">
         <div class="col-md-6">
             <article class="card-modern h-100 p-4">
-                <h2 class="h5 mb-2">Traquer des nouveaux ticket</h2>
-                <p class="muted-label mb-3">revoir status ticket , commentaires, et response .</p>
-                <a href="{{ path('app_ticket_index') }}" class="btn btn-sm btn-outline-primary">Go to Tickets</a>
+                <h2 class="h5 mb-2">Suivre vos tickets</h2>
+                <p class="muted-label mb-3">Consultez le statut, les commentaires et les reponses de support.</p>
+                <a href="{{ path('app_ticket_index') }}" class="btn btn-sm btn-outline-primary">Aller aux tickets</a>
             </article>
         </div>
         <div class="col-md-6">
             <article class="card-modern h-100 p-4">
-                <h2 class="h5 mb-2">Report a New Issue</h2>
-                <p class="muted-label mb-3">Create a request with priority, details, and expected outcome.</p>
-                <a href="{{ path('app_ticket_create') }}" class="btn btn-sm btn-outline-primary">Create Ticket</a>
+                <h2 class="h5 mb-2">Signaler un nouveau probleme</h2>
+                <p class="muted-label mb-3">Creez une demande avec priorite, details et resultat attendu.</p>
+                <a href="{{ path('app_ticket_create') }}" class="btn btn-sm btn-outline-primary">Creer un ticket</a>
             </article>
         </div>
     </section>

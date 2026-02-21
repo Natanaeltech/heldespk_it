@@ -48,7 +48,7 @@ class TechnicianController extends AbstractController
         $this->denyAccessUnlessGranted('ROLE_TECHNICIAN');
 
         if ($ticket->getAssignedTo() !== $this->getUser()) {
-            throw $this->createAccessDeniedException('This ticket is not assigned to you');
+            throw $this->createAccessDeniedException('Ce ticket ne vous est pas assigne');
         }
 
         return $this->render('technician/show.html.twig', [
@@ -62,14 +62,14 @@ class TechnicianController extends AbstractController
         $this->denyAccessUnlessGranted('ROLE_TECHNICIAN');
 
         if ($ticket->getAssignedTo() !== $this->getUser()) {
-            throw $this->createAccessDeniedException('This ticket is not assigned to you');
+            throw $this->createAccessDeniedException('Ce ticket ne vous est pas assigne');
         }
 
         $status = $request->request->get('status');
         $validStatuses = ['open', 'in_progress', 'closed'];
 
         if (!in_array($status, $validStatuses)) {
-            $this->addFlash('warning', 'Invalid status');
+            $this->addFlash('warning', 'Statut invalide');
             return $this->redirectToRoute('app_technician_show_ticket', ['id' => $ticket->getId()]);
         }
 
@@ -82,7 +82,7 @@ class TechnicianController extends AbstractController
 
         $entityManager->flush();
 
-        $this->addFlash('success', 'Ticket status updated');
+        $this->addFlash('success', 'Statut du ticket mis a jour');
         return $this->redirectToRoute('app_technician_show_ticket', ['id' => $ticket->getId()]);
     }
 
@@ -92,13 +92,13 @@ class TechnicianController extends AbstractController
         $this->denyAccessUnlessGranted('ROLE_TECHNICIAN');
 
         if ($ticket->getAssignedTo() !== $this->getUser()) {
-            throw $this->createAccessDeniedException('This ticket is not assigned to you');
+            throw $this->createAccessDeniedException('Ce ticket ne vous est pas assigne');
         }
 
         $content = $request->request->get('content');
 
         if (empty($content)) {
-            $this->addFlash('warning', 'Comment cannot be empty');
+            $this->addFlash('warning', 'Le commentaire ne peut pas etre vide');
             return $this->redirectToRoute('app_technician_show_ticket', ['id' => $ticket->getId()]);
         }
 
@@ -110,7 +110,7 @@ class TechnicianController extends AbstractController
         $entityManager->persist($comment);
         $entityManager->flush();
 
-        $this->addFlash('success', 'Comment added');
+        $this->addFlash('success', 'Commentaire ajoute');
         return $this->redirectToRoute('app_technician_show_ticket', ['id' => $ticket->getId()]);
     }
 }

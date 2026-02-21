@@ -7,17 +7,17 @@
     <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center">
         <div>
             <h1>Tickets</h1>
-            <p>{{ tickets|length }} ticket(s) available in your queue.</p>
+            <p>{{ tickets|length }} ticket(s) dans votre file.</p>
         </div>
-        <a href="{{ path('app_ticket_create') }}" class="btn btn-brand">Create Ticket</a>
+        <a href="{{ path('app_ticket_create') }}" class="btn btn-brand">Creer un ticket</a>
     </div>
 </section>
 
 {% if tickets is empty %}
     <section class="surface-card p-4 text-center">
-        <h2 class="h5 mb-2">No tickets yet</h2>
-        <p class="muted-label mb-3">Start by submitting your first support request.</p>
-        <a href="{{ path('app_ticket_create') }}" class="btn btn-outline-primary">Create a Ticket</a>
+        <h2 class="h5 mb-2">Aucun ticket pour le moment</h2>
+        <p class="muted-label mb-3">Commencez par soumettre votre premiere demande de support.</p>
+        <a href="{{ path('app_ticket_create') }}" class="btn btn-outline-primary">Creer un ticket</a>
     </section>
 {% else %}
     <section class="row g-3">
@@ -26,7 +26,7 @@
                 <article class="card-modern h-100 p-3 d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
                         <h2 class="h5 mb-0">{{ ticket.title }}</h2>
-                        <span class="badge text-bg-primary">{{ ticket.status|replace({'_': ' '}) }}</span>
+                        <span class="badge text-bg-primary">{{ ticket.status|replace({'open': 'ouvert', 'in_progress': 'en cours', 'closed': 'ferme', '_': ' '}) }}</span>
                     </div>
 
                     <p class="small text-muted mb-3">
@@ -35,22 +35,24 @@
 
                     <div class="mb-3">
                         {% if ticket.priority == 'high' %}
-                            <span class="badge text-bg-danger">High priority</span>
+                            <span class="badge text-bg-danger">Priorite haute</span>
                         {% elseif ticket.priority == 'medium' %}
-                            <span class="badge text-bg-warning">Medium priority</span>
+                            <span class="badge text-bg-warning">Priorite moyenne</span>
+                        {% elseif ticket.priority == 'low' %}
+                            <span class="badge text-bg-secondary">Priorite basse</span>
                         {% else %}
-                            <span class="badge text-bg-success">{{ ticket.priority|capitalize }} priority</span>
+                            <span class="badge text-bg-success">Priorite normale</span>
                         {% endif %}
                     </div>
 
                     <div class="small muted-label mb-3">
-                        <div>Author: {{ ticket.author.name }}</div>
-                        <div>Created: {{ ticket.createdAt|date('d/m/Y H:i') }}</div>
+                        <div>Auteur : {{ ticket.author.name }}</div>
+                        <div>Cree le : {{ ticket.createdAt|date('d/m/Y H:i') }}</div>
                     </div>
 
                     <div class="mt-auto d-flex gap-2">
-                        <a href="{{ path('app_ticket_show', {id: ticket.id}) }}" class="btn btn-sm btn-outline-primary">View</a>
-                        <a href="{{ path('app_ticket_edit', {id: ticket.id}) }}" class="btn btn-sm btn-soft">Edit</a>
+                        <a href="{{ path('app_ticket_show', {id: ticket.id}) }}" class="btn btn-sm btn-outline-primary">Voir</a>
+                        <a href="{{ path('app_ticket_edit', {id: ticket.id}) }}" class="btn btn-sm btn-soft">Modifier</a>
                     </div>
                 </article>
             </div>

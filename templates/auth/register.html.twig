@@ -1,13 +1,13 @@
 {% extends "base.html.twig" %}
 
-{% block title %}Register - Heldespk IT{% endblock %}
+{% block title %}Inscription - Heldespk IT{% endblock %}
 
 {% block body %}
 <div class="row justify-content-center">
     <div class="col-md-8 col-lg-5">
         <section class="surface-card form-shell p-4 p-lg-5">
-            <h1 class="h3 mb-2">Create your account</h1>
-            <p class="muted-label mb-4">Get access to ticket creation and tracking.</p>
+            <h1 class="h3 mb-2">Creer votre compte</h1>
+            <p class="muted-label mb-4">Accedez a la creation et au suivi des tickets.</p>
 
             <form method="POST" class="d-grid gap-3">
                 <div>
@@ -16,26 +16,26 @@
                 </div>
 
                 <div>
-                    <label for="name" class="form-label">Full Name</label>
+                    <label for="name" class="form-label">Nom complet</label>
                     <input type="text" class="form-control" id="name" name="name" required>
                 </div>
 
                 <div>
-                    <label for="password" class="form-label">Password</label>
+                    <label for="password" class="form-label">Mot de passe</label>
                     <input type="password" class="form-control" id="password" name="password" required>
                 </div>
 
                 <div>
-                    <label for="confirm_password" class="form-label">Confirm Password</label>
+                    <label for="confirm_password" class="form-label">Confirmer le mot de passe</label>
                     <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
                 </div>
 
-                <button type="submit" class="btn btn-brand mt-2">Register</button>
+                <button type="submit" class="btn btn-brand mt-2">S'inscrire</button>
             </form>
 
             <p class="mb-0 mt-4 muted-label">
-                Already registered?
-                <a href="{{ path('app_login') }}" class="link-primary">Sign in</a>.
+                Deja inscrit ?
+                <a href="{{ path('app_login') }}" class="link-primary">Connectez-vous</a>.
             </p>
         </section>
     </div>

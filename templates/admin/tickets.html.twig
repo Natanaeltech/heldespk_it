@@ -1,21 +1,21 @@
 {% extends "base.html.twig" %}
 
-{% block title %}Manage Tickets - Heldespk IT{% endblock %}
+{% block title %}Gestion des tickets - Heldespk IT{% endblock %}
 
 {% block body %}
 <section class="surface-card p-4 mb-4 section-header">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
-            <h1>Ticket Management</h1>
-            <p>Review all submitted tickets and manage technician assignment.</p>
+            <h1>Gestion des tickets</h1>
+            <p>Consultez tous les tickets et gerez leur assignation aux techniciens.</p>
         </div>
-        <a href="{{ path('app_admin_dashboard') }}" class="btn btn-soft">Back to Dashboard</a>
+        <a href="{{ path('app_admin_dashboard') }}" class="btn btn-soft">Retour au tableau de bord</a>
     </div>
 </section>
 
 {% if tickets is empty %}
     <section class="surface-card p-4">
-        <p class="mb-0 muted-label">No tickets found.</p>
+        <p class="mb-0 muted-label">Aucun ticket trouve.</p>
     </section>
 {% else %}
     <section class="surface-card table-shell p-0">
@@ -24,12 +24,12 @@
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Title</th>
-                        <th>Author</th>
-                        <th>Status</th>
-                        <th>Priority</th>
-                        <th>Assigned To</th>
-                        <th>Created</th>
+                        <th>Titre</th>
+                        <th>Auteur</th>
+                        <th>Statut</th>
+                        <th>Priorite</th>
+                        <th>Assigne a</th>
+                        <th>Cree le</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -39,30 +39,32 @@
                             <td>#{{ ticket.id }}</td>
                             <td>{{ ticket.title }}</td>
                             <td>{{ ticket.author.name }}</td>
-                            <td><span class="badge text-bg-primary">{{ ticket.status|replace({'_': ' '}) }}</span></td>
+                            <td><span class="badge text-bg-primary">{{ ticket.status|replace({'open': 'ouvert', 'in_progress': 'en cours', 'closed': 'ferme', '_': ' '}) }}</span></td>
                             <td>
                                 {% if ticket.priority == 'high' %}
-                                    <span class="badge text-bg-danger">High</span>
+                                    <span class="badge text-bg-danger">Haute</span>
                                 {% elseif ticket.priority == 'medium' %}
-                                    <span class="badge text-bg-warning">Medium</span>
+                                    <span class="badge text-bg-warning">Moyenne</span>
+                                {% elseif ticket.priority == 'low' %}
+                                    <span class="badge text-bg-secondary">Basse</span>
                                 {% else %}
-                                    <span class="badge text-bg-success">{{ ticket.priority|capitalize }}</span>
+                                    <span class="badge text-bg-success">Normale</span>
                                 {% endif %}
                             </td>
                             <td>
                                 {% if ticket.assignedTo %}
                                     <span class="badge text-bg-info">{{ ticket.assignedTo.name }}</span>
                                 {% else %}
-                                    <span class="badge text-bg-secondary">Unassigned</span>
+                                    <span class="badge text-bg-secondary">Non assigne</span>
                                 {% endif %}
                             </td>
                             <td>{{ ticket.createdAt|date('d/m/Y') }}</td>
                             <td>
                                 <div class="d-flex flex-wrap gap-2">
-                                    <a href="{{ path('app_ticket_show', {id: ticket.id}) }}" class="btn btn-sm btn-outline-primary">View</a>
+                                    <a href="{{ path('app_ticket_show', {id: ticket.id}) }}" class="btn btn-sm btn-outline-primary">Voir</a>
                                     {% if not ticket.assignedTo %}
                                         <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#assignModal{{ ticket.id }}">
-                                            Assign
+                                            Assigner
                                         </button>
                                     {% endif %}
                                 </div>
@@ -73,20 +75,20 @@
                             <div class="modal-dialog">
                                 <div class="modal-content">
                                     <div class="modal-header">
-                                        <h5 class="modal-title">Assign Ticket #{{ ticket.id }}</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        <h5 class="modal-title">Assigner le ticket #{{ ticket.id }}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
                                     </div>
                                     <form method="POST" action="{{ path('app_admin_assign_ticket', {id: ticket.id}) }}">
                                         <div class="modal-body">
-                                            <label for="technician_id_{{ ticket.id }}" class="form-label">Technician</label>
+                                            <label for="technician_id_{{ ticket.id }}" class="form-label">Technicien</label>
                                             <select class="form-select" id="technician_id_{{ ticket.id }}" name="technician_id" required>
-                                                <option value="">Select a technician</option>
+                                                <option value="">Selectionner un technicien</option>
                                             </select>
-                                            <p class="muted-label mt-2 mb-0">Populate technician options in this select from your data source.</p>
+                                            <p class="muted-label mt-2 mb-0">Ajoutez ici les options de techniciens depuis votre source de donnees.</p>
                                         </div>
                                         <div class="modal-footer">
-                                            <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Cancel</button>
-                                            <button type="submit" class="btn btn-brand">Assign Ticket</button>
+                                            <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Annuler</button>
+                                            <button type="submit" class="btn btn-brand">Assigner le ticket</button>
                                         </div>
                                     </form>
                                 </div>

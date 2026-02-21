@@ -1,19 +1,19 @@
 {% extends "base.html.twig" %}
 
-{% block title %}Create Ticket - Heldespk IT{% endblock %}
+{% block title %}Creer un ticket - Heldespk IT{% endblock %}
 
 {% block body %}
 <div class="row justify-content-center">
     <div class="col-lg-9">
         <section class="surface-card form-shell p-4 p-lg-5">
             <header class="section-header mb-4">
-                <h1>Create a New Ticket</h1>
-                <p>Provide enough detail so the support team can respond faster.</p>
+                <h1>Creer un nouveau ticket</h1>
+                <p>Ajoutez suffisamment de details pour accelerer la prise en charge.</p>
             </header>
 
             <form method="POST" class="d-grid gap-3">
                 <div>
-                    <label for="title" class="form-label">Title</label>
+                    <label for="title" class="form-label">Titre</label>
                     <input type="text" class="form-control" id="title" name="title" required>
                 </div>
 
@@ -23,17 +23,17 @@
                 </div>
 
                 <div>
-                    <label for="priority" class="form-label">Priority</label>
+                    <label for="priority" class="form-label">Priorite</label>
                     <select class="form-select" id="priority" name="priority">
-                        <option value="low">Low</option>
-                        <option value="normal" selected>Normal</option>
-                        <option value="high">High</option>
+                        <option value="low">Basse</option>
+                        <option value="normal" selected>Normale</option>
+                        <option value="high">Haute</option>
                     </select>
                 </div>
 
                 <div class="d-flex flex-wrap gap-2 pt-2">
-                    <button type="submit" class="btn btn-brand">Submit Ticket</button>
-                    <a href="{{ path('app_ticket_index') }}" class="btn btn-soft">Cancel</a>
+                    <button type="submit" class="btn btn-brand">Envoyer le ticket</button>
+                    <a href="{{ path('app_ticket_index') }}" class="btn btn-soft">Annuler</a>
                 </div>
             </form>
         </section>

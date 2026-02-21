@@ -1,17 +1,17 @@
 {% extends "base.html.twig" %}
 
-{% block title %}Manage Users - Heldespk IT{% endblock %}
+{% block title %}Gestion des utilisateurs - Heldespk IT{% endblock %}
 
 {% block body %}
 <section class="surface-card p-4 mb-4 section-header">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
-            <h1>User Management</h1>
-            <p>Create accounts, edit profile data and adjust permissions.</p>
+            <h1>Gestion des utilisateurs</h1>
+            <p>Creez des comptes, modifiez les profils et ajustez les permissions.</p>
         </div>
         <div class="d-flex gap-2">
-            <a href="{{ path('app_admin_dashboard') }}" class="btn btn-soft">Back to Dashboard</a>
-            <a href="{{ path('app_admin_create_user') }}" class="btn btn-brand">Create User</a>
+            <a href="{{ path('app_admin_dashboard') }}" class="btn btn-soft">Retour au tableau de bord</a>
+            <a href="{{ path('app_admin_create_user') }}" class="btn btn-brand">Creer un utilisateur</a>
         </div>
     </div>
 </section>
@@ -19,7 +19,7 @@
 <section class="row g-3 mb-4">
     <div class="col-12 col-sm-6 col-xl-3">
         <article class="metric-card h-100">
-            <p class="metric-label">Total Users</p>
+            <p class="metric-label">Total utilisateurs</p>
             <p class="metric-value">{{ users|length }}</p>
         </article>
     </div>
@@ -31,13 +31,13 @@
     </div>
     <div class="col-12 col-sm-6 col-xl-3">
         <article class="metric-card h-100">
-            <p class="metric-label">Technicians</p>
+            <p class="metric-label">Techniciens</p>
             <p class="metric-value">{{ users|filter(u => 'ROLE_TECHNICIAN' in u.roles)|length }}</p>
         </article>
     </div>
     <div class="col-12 col-sm-6 col-xl-3">
         <article class="metric-card h-100">
-            <p class="metric-label">Administrators</p>
+            <p class="metric-label">Administrateurs</p>
             <p class="metric-value">{{ users|filter(u => 'ROLE_ADMIN' in u.roles)|length }}</p>
         </article>
     </div>
@@ -45,9 +45,9 @@
 
 {% if users is empty %}
     <section class="surface-card p-4">
-        <h2 class="h5 mb-2">No users found</h2>
-        <p class="muted-label mb-3">Start by creating your first account.</p>
-        <a href="{{ path('app_admin_create_user') }}" class="btn btn-outline-primary">Create First User</a>
+        <h2 class="h5 mb-2">Aucun utilisateur trouve</h2>
+        <p class="muted-label mb-3">Commencez par creer votre premier compte.</p>
+        <a href="{{ path('app_admin_create_user') }}" class="btn btn-outline-primary">Creer le premier utilisateur</a>
     </section>
 {% else %}
     <section class="surface-card table-shell p-0">
@@ -56,7 +56,7 @@
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Name</th>
+                        <th>Nom</th>
                         <th>Email</th>
                         <th>Role</th>
                         <th>Actions</th>
@@ -69,16 +69,16 @@
                             <td>
                                 <div class="fw-semibold">{{ user.name }}</div>
                                 {% if user == app.user %}
-                                    <small class="muted-label">Current account</small>
+                                    <small class="muted-label">Compte actuel</small>
                                 {% endif %}
                             </td>
                             <td>{{ user.email }}</td>
                             <td>
                                 {% set role = user.roles[0] | default('ROLE_USER') %}
                                 {% if role == 'ROLE_ADMIN' %}
-                                    <span class="badge text-bg-danger">Administrator</span>
+                                    <span class="badge text-bg-danger">Administrateur</span>
                                 {% elseif role == 'ROLE_TECHNICIAN' %}
-                                    <span class="badge text-bg-warning">Technician</span>
+                                    <span class="badge text-bg-warning">Technicien</span>
                                 {% else %}
                                     <span class="badge text-bg-info">Client</span>
                                 {% endif %}
@@ -86,12 +86,12 @@
                             <td>
                                 {% if user != app.user %}
                                     <div class="d-flex flex-wrap gap-2">
-                                        <a href="{{ path('app_admin_edit_user', {id: user.id}) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                        <a href="{{ path('app_admin_edit_user', {id: user.id}) }}" class="btn btn-sm btn-outline-primary">Modifier</a>
                                         <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#roleModal{{ user.id }}">Role</button>
-                                        <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ user.id }}">Delete</button>
+                                        <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ user.id }}">Supprimer</button>
                                     </div>
                                 {% else %}
-                                    <a href="{{ path('app_admin_edit_user', {id: user.id}) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                    <a href="{{ path('app_admin_edit_user', {id: user.id}) }}" class="btn btn-sm btn-outline-primary">Modifier</a>
                                 {% endif %}
                             </td>
                         </tr>
@@ -100,22 +100,22 @@
                             <div class="modal-dialog">
                                 <div class="modal-content">
                                     <div class="modal-header">
-                                        <h5 class="modal-title">Change Role - {{ user.name }}</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        <h5 class="modal-title">Changer le role - {{ user.name }}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
                                     </div>
                                     <form method="POST" action="{{ path('app_admin_change_role', {id: user.id}) }}">
                                         <div class="modal-body">
-                                            <label for="role_{{ user.id }}" class="form-label">Select role</label>
+                                            <label for="role_{{ user.id }}" class="form-label">Selectionner un role</label>
                                             <select class="form-select" id="role_{{ user.id }}" name="role" required>
-                                                <option value="ROLE_USER" {% if 'ROLE_USER' in user.roles %}selected{% endif %}>Client / User</option>
-                                                <option value="ROLE_TECHNICIAN" {% if 'ROLE_TECHNICIAN' in user.roles %}selected{% endif %}>Technician</option>
-                                                <option value="ROLE_ADMIN" {% if 'ROLE_ADMIN' in user.roles %}selected{% endif %}>Administrator</option>
+                                                <option value="ROLE_USER" {% if 'ROLE_USER' in user.roles %}selected{% endif %}>Client / Utilisateur</option>
+                                                <option value="ROLE_TECHNICIAN" {% if 'ROLE_TECHNICIAN' in user.roles %}selected{% endif %}>Technicien</option>
+                                                <option value="ROLE_ADMIN" {% if 'ROLE_ADMIN' in user.roles %}selected{% endif %}>Administrateur</option>
                                             </select>
-                                            <p class="muted-label mt-2 mb-0">The user will need to sign in again to apply new permissions.</p>
+                                            <p class="muted-label mt-2 mb-0">L'utilisateur devra se reconnecter pour appliquer les nouvelles permissions.</p>
                                         </div>
                                         <div class="modal-footer">
-                                            <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Cancel</button>
-                                            <button type="submit" class="btn btn-brand">Save Role</button>
+                                            <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Annuler</button>
+                                            <button type="submit" class="btn btn-brand">Enregistrer le role</button>
                                         </div>
                                     </form>
                                 </div>
@@ -126,21 +126,21 @@
                             <div class="modal-dialog">
                                 <div class="modal-content">
                                     <div class="modal-header">
-                                        <h5 class="modal-title">Delete User</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        <h5 class="modal-title">Supprimer l'utilisateur</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
                                     </div>
                                     <div class="modal-body">
-                                        <p class="mb-2">You are about to delete this user:</p>
+                                        <p class="mb-2">Vous allez supprimer cet utilisateur :</p>
                                         <div class="surface-card p-3 mb-3">
                                             <div class="fw-semibold">{{ user.name }}</div>
                                             <small class="muted-label">{{ user.email }}</small>
                                         </div>
-                                        <p class="text-danger mb-0">This action cannot be undone.</p>
+                                        <p class="text-danger mb-0">Cette action est irreversible.</p>
                                     </div>
                                     <div class="modal-footer">
                                         <form method="POST" action="{{ path('app_admin_delete_user', {id: user.id}) }}">
-                                            <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Cancel</button>
-                                            <button type="submit" class="btn btn-outline-danger">Delete Permanently</button>
+                                            <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Annuler</button>
+                                            <button type="submit" class="btn btn-outline-danger">Supprimer definitivement</button>
                                         </form>
                                     </div>
                                 </div>

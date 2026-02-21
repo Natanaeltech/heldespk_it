@@ -34,7 +34,7 @@ class TicketController extends AbstractController
             $priority = $request->request->get('priority', 'normal');
 
             if (empty($title) || empty($description)) {
-                $this->addFlash('warning', 'Title and description are required');
+                $this->addFlash('warning', 'Le titre et la description sont obligatoires');
                 return $this->redirectToRoute('app_ticket_create');
             }
 
@@ -48,7 +48,7 @@ class TicketController extends AbstractController
             $entityManager->persist($ticket);
             $entityManager->flush();
 
-            $this->addFlash('success', 'Ticket created successfully');
+            $this->addFlash('success', 'Ticket cree avec succes');
             return $this->redirectToRoute('app_ticket_show', ['id' => $ticket->getId()]);
         }
 
@@ -82,7 +82,7 @@ class TicketController extends AbstractController
 
             $entityManager->flush();
 
-            $this->addFlash('success', 'Ticket updated successfully');
+            $this->addFlash('success', 'Ticket mis a jour avec succes');
             return $this->redirectToRoute('app_ticket_show', ['id' => $ticket->getId()]);
         }
 
@@ -99,7 +99,7 @@ class TicketController extends AbstractController
         $entityManager->remove($ticket);
         $entityManager->flush();
 
-        $this->addFlash('success', 'Ticket deleted successfully');
+        $this->addFlash('success', 'Ticket supprime avec succes');
         return $this->redirectToRoute('app_ticket_index');
     }
 
@@ -109,7 +109,7 @@ class TicketController extends AbstractController
         $content = $request->request->get('content');
 
         if (empty($content)) {
-            $this->addFlash('warning', 'Comment cannot be empty');
+            $this->addFlash('warning', 'Le commentaire ne peut pas etre vide');
             return $this->redirectToRoute('app_ticket_show', ['id' => $ticket->getId()]);
         }
 
@@ -121,7 +121,7 @@ class TicketController extends AbstractController
         $entityManager->persist($comment);
         $entityManager->flush();
 
-        $this->addFlash('success', 'Comment added successfully');
+        $this->addFlash('success', 'Commentaire ajoute avec succes');
         return $this->redirectToRoute('app_ticket_show', ['id' => $ticket->getId()]);
     }
 }

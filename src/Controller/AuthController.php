@@ -26,12 +26,12 @@ class AuthController extends AbstractController
             $confirmPassword = $request->request->get('confirm_password');
 
             if (empty($email) || empty($name) || empty($password)) {
-                $this->addFlash('warning', 'All fields are required');
+                $this->addFlash('warning', 'Tous les champs sont obligatoires');
                 return $this->redirectToRoute('app_register');
             }
 
             if ($password !== $confirmPassword) {
-                $this->addFlash('warning', 'Passwords do not match');
+                $this->addFlash('warning', 'Les mots de passe ne correspondent pas');
                 return $this->redirectToRoute('app_register');
             }
 
@@ -43,7 +43,7 @@ class AuthController extends AbstractController
             $entityManager->persist($user);
             $entityManager->flush();
 
-            $this->addFlash('success', 'User registered successfully');
+            $this->addFlash('success', 'Inscription reussie');
             return $this->redirectToRoute('app_home');
         }
 
@@ -65,6 +65,6 @@ class AuthController extends AbstractController
     #[Route('/logout', name: 'app_logout')]
     public function logout(): Response
     {
-        throw new \LogicException('This method should be intercepted by the logout key on your firewall.');
+        throw new \LogicException('Cette methode doit etre interceptee par la cle logout du firewall.');
     }
 }

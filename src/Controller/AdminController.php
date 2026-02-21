@@ -56,7 +56,7 @@ class AdminController extends AbstractController
         $technician = $userRepository->find($technicianId);
 
         if (!$technician || !in_array('ROLE_TECHNICIAN', $technician->getRoles())) {
-            $this->addFlash('warning', 'Invalid technician selected');
+            $this->addFlash('warning', 'Technicien selectionne invalide');
             return $this->redirectToRoute('app_admin_tickets');
         }
 
@@ -64,7 +64,7 @@ class AdminController extends AbstractController
         $ticket->setAssignedBy($this->getUser());
         $entityManager->flush();
 
-        $this->addFlash('success', "Ticket assigned to {$technician->getName()}");
+        $this->addFlash('success', "Ticket assigne a {$technician->getName()}");
         return $this->redirectToRoute('app_admin_tickets');
     }
 
@@ -93,19 +93,19 @@ class AdminController extends AbstractController
 
             // Validation
             if (empty($email) || empty($name) || empty($password)) {
-                $this->addFlash('warning', 'All fields are required');
+                $this->addFlash('warning', 'Tous les champs sont obligatoires');
                 return $this->redirectToRoute('app_admin_create_user');
             }
 
             if (!in_array($role, ['ROLE_USER', 'ROLE_TECHNICIAN', 'ROLE_ADMIN'])) {
-                $this->addFlash('warning', 'Invalid role');
+                $this->addFlash('warning', 'Role invalide');
                 return $this->redirectToRoute('app_admin_create_user');
             }
 
             // Check if email already exists
             $existingUser = $entityManager->getRepository(User::class)->findOneBy(['email' => $email]);
             if ($existingUser) {
-                $this->addFlash('warning', 'Email already exists');
+                $this->addFlash('warning', 'Cet email existe deja');
                 return $this->redirectToRoute('app_admin_create_user');
             }
 
@@ -118,7 +118,7 @@ class AdminController extends AbstractController
             $entityManager->persist($user);
             $entityManager->flush();
 
-            $this->addFlash('success', "User {$name} created successfully");
+            $this->addFlash('success', "Utilisateur {$name} cree avec succes");
             return $this->redirectToRoute('app_admin_users');
         }
 
@@ -131,7 +131,7 @@ class AdminController extends AbstractController
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
 
         if ($user === $this->getUser()) {
-            $this->addFlash('warning', 'You cannot edit your own profile from here');
+            $this->addFlash('warning', 'Vous ne pouvez pas modifier votre propre profil depuis cet ecran');
             return $this->redirectToRoute('app_admin_users');
         }
 
@@ -143,19 +143,19 @@ class AdminController extends AbstractController
 
             // Validation
             if (empty($email) || empty($name)) {
-                $this->addFlash('warning', 'Email and name are required');
+                $this->addFlash('warning', 'L\'email et le nom sont obligatoires');
                 return $this->redirectToRoute('app_admin_edit_user', ['id' => $user->getId()]);
             }
 
             if (!in_array($role, ['ROLE_USER', 'ROLE_TECHNICIAN', 'ROLE_ADMIN'])) {
-                $this->addFlash('warning', 'Invalid role');
+                $this->addFlash('warning', 'Role invalide');
                 return $this->redirectToRoute('app_admin_edit_user', ['id' => $user->getId()]);
             }
 
             // Check if email is already used by another user
             $existingUser = $entityManager->getRepository(User::class)->findOneBy(['email' => $email]);
             if ($existingUser && $existingUser !== $user) {
-                $this->addFlash('warning', 'Email already used by another user');
+                $this->addFlash('warning', 'Email deja utilise par un autre utilisateur');
                 return $this->redirectToRoute('app_admin_edit_user', ['id' => $user->getId()]);
             }
 
@@ -170,7 +170,7 @@ class AdminController extends AbstractController
 
             $entityManager->flush();
 
-            $this->addFlash('success', "User {$name} updated successfully");
+            $this->addFlash('success', "Utilisateur {$name} mis a jour avec succes");
             return $this->redirectToRoute('app_admin_users');
         }
 
@@ -185,7 +185,7 @@ class AdminController extends AbstractController
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
 
         if ($user === $this->getUser()) {
-            $this->addFlash('warning', 'You cannot delete your own account');
+            $this->addFlash('warning', 'Vous ne pouvez pas supprimer votre propre compte');
             return $this->redirectToRoute('app_admin_users');
         }
 
@@ -198,7 +198,7 @@ class AdminController extends AbstractController
         $authoredComments = $commentRepository->count(['author' => $user]);
 
         if ($authoredTickets > 0 || $assignedTickets > 0 || $assignedByTickets > 0 || $authoredComments > 0) {
-            $this->addFlash('warning', 'Cannot delete this user because they are linked to existing tickets/comments.');
+            $this->addFlash('warning', 'Impossible de supprimer cet utilisateur car il est lie a des tickets/commentaires existants.');
             return $this->redirectToRoute('app_admin_users');
         }
 
@@ -206,7 +206,7 @@ class AdminController extends AbstractController
         $entityManager->remove($user);
         $entityManager->flush();
 
-        $this->addFlash('success', "User {$userName} deleted successfully");
+        $this->addFlash('success', "Utilisateur {$userName} supprime avec succes");
         return $this->redirectToRoute('app_admin_users');
     }
 
@@ -216,21 +216,21 @@ class AdminController extends AbstractController
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
 
         if ($user === $this->getUser()) {
-            $this->addFlash('warning', 'You cannot change your own role');
+            $this->addFlash('warning', 'Vous ne pouvez pas modifier votre propre role');
             return $this->redirectToRoute('app_admin_users');
         }
 
         $role = $request->request->get('role');
         
         if (!in_array($role, ['ROLE_USER', 'ROLE_TECHNICIAN', 'ROLE_ADMIN'])) {
-            $this->addFlash('warning', 'Invalid role selected');
+            $this->addFlash('warning', 'Role selectionne invalide');
             return $this->redirectToRoute('app_admin_users');
         }
 
         $user->setRoles([$role]);
         $entityManager->flush();
 
-        $this->addFlash('success', "User role updated to {$role}");
+        $this->addFlash('success', "Role utilisateur mis a jour vers {$role}");
         return $this->redirectToRoute('app_admin_users');
     }
 }

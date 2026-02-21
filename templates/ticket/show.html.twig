@@ -8,16 +8,18 @@
         <div>
             <p class="text-uppercase small fw-semibold text-secondary mb-2">Ticket #{{ ticket.id }}</p>
             <h1 class="mb-2">{{ ticket.title }}</h1>
-            <p class="muted-label mb-0">Created by {{ ticket.author.name }} on {{ ticket.createdAt|date('d/m/Y H:i') }}</p>
+            <p class="muted-label mb-0">Cree par {{ ticket.author.name }} le {{ ticket.createdAt|date('d/m/Y H:i') }}</p>
         </div>
         <div class="d-flex flex-column align-items-start align-items-lg-end gap-2">
-            <span class="badge text-bg-primary">{{ ticket.status|replace({'_': ' '}) }}</span>
+            <span class="badge text-bg-primary">{{ ticket.status|replace({'open': 'ouvert', 'in_progress': 'en cours', 'closed': 'ferme', '_': ' '}) }}</span>
             {% if ticket.priority == 'high' %}
-                <span class="badge text-bg-danger">High priority</span>
+                <span class="badge text-bg-danger">Priorite haute</span>
             {% elseif ticket.priority == 'medium' %}
-                <span class="badge text-bg-warning">Medium priority</span>
+                <span class="badge text-bg-warning">Priorite moyenne</span>
+            {% elseif ticket.priority == 'low' %}
+                <span class="badge text-bg-secondary">Priorite basse</span>
             {% else %}
-                <span class="badge text-bg-success">{{ ticket.priority|capitalize }} priority</span>
+                <span class="badge text-bg-success">Priorite normale</span>
             {% endif %}
         </div>
     </div>
@@ -30,16 +32,16 @@
 
 <section class="d-flex flex-wrap gap-2 mb-4">
     {% if app.user and app.user.id == ticket.author.id %}
-        <a href="{{ path('app_ticket_edit', {id: ticket.id}) }}" class="btn btn-soft">Edit</a>
+        <a href="{{ path('app_ticket_edit', {id: ticket.id}) }}" class="btn btn-soft">Modifier</a>
         <form method="POST" action="{{ path('app_ticket_delete', {id: ticket.id}) }}" class="d-inline">
-            <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Delete this ticket?')">Delete</button>
+            <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Supprimer ce ticket ?')">Supprimer</button>
         </form>
     {% endif %}
-    <a href="{{ path('app_ticket_index') }}" class="btn btn-outline-secondary">Back to Tickets</a>
+    <a href="{{ path('app_ticket_index') }}" class="btn btn-outline-secondary">Retour aux tickets</a>
 </section>
 
 <section class="surface-card p-4 mb-4">
-    <h2 class="h5 mb-3">Comments ({{ ticket.comments|length }})</h2>
+    <h2 class="h5 mb-3">Commentaires ({{ ticket.comments|length }})</h2>
     {% if ticket.comments|length > 0 %}
         <div class="d-grid gap-3">
             {% for comment in ticket.comments %}
@@ -53,23 +55,23 @@
             {% endfor %}
         </div>
     {% else %}
-        <p class="muted-label mb-0">No comments yet.</p>
+        <p class="muted-label mb-0">Aucun commentaire pour le moment.</p>
     {% endif %}
 </section>
 
 {% if app.user %}
     <section class="surface-card form-shell p-4">
-        <h2 class="h5 mb-3">Add a Comment</h2>
+        <h2 class="h5 mb-3">Ajouter un commentaire</h2>
         <form method="POST" action="{{ path('app_ticket_add_comment', {id: ticket.id}) }}" class="d-grid gap-3">
-            <textarea class="form-control" name="content" rows="4" placeholder="Write your comment..." required></textarea>
+            <textarea class="form-control" name="content" rows="4" placeholder="Ecrivez votre commentaire..." required></textarea>
             <div>
-                <button type="submit" class="btn btn-brand">Post Comment</button>
+                <button type="submit" class="btn btn-brand">Publier le commentaire</button>
             </div>
         </form>
     </section>
 {% else %}
     <div class="alert alert-info">
-        <a href="{{ path('app_login') }}">Login</a> to add a comment.
+        <a href="{{ path('app_login') }}">Connectez-vous</a> pour ajouter un commentaire.
     </div>
 {% endif %}
 {% endblock %}

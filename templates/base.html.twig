@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>{% block title %}Heldespk IT - Ticket System{% endblock %}</title>
+        <title>{% block title %}Heldespk IT - Systeme de tickets{% endblock %}</title>
         <link href="/fonts/space-grotesk/space-grotesk.css" rel="stylesheet">
         <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
         <style>
@@ -241,7 +241,7 @@
                 <a class="navbar-brand" href="{{ path('app_home') }}">
                     <span class="brand-pill">Heldespk IT</span>
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Afficher la navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
@@ -253,9 +253,9 @@
                                         Admin
                                     </a>
                                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminMenu">
-                                        <li><a class="dropdown-item" href="{{ path('app_admin_dashboard') }}">Dashboard</a></li>
+                                        <li><a class="dropdown-item" href="{{ path('app_admin_dashboard') }}">Tableau de bord</a></li>
                                         <li><a class="dropdown-item" href="{{ path('app_admin_tickets') }}">Tickets</a></li>
-                                        <li><a class="dropdown-item" href="{{ path('app_admin_users') }}">Users</a></li>
+                                        <li><a class="dropdown-item" href="{{ path('app_admin_users') }}">Utilisateurs</a></li>
                                     </ul>
                                 </li>
                             {% elseif 'ROLE_TECHNICIAN' in app.user.roles %}
@@ -264,16 +264,16 @@
                                         Support
                                     </a>
                                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="techMenu">
-                                        <li><a class="dropdown-item" href="{{ path('app_technician_dashboard') }}">Dashboard</a></li>
-                                        <li><a class="dropdown-item" href="{{ path('app_technician_tickets') }}">Assigned Tickets</a></li>
+                                        <li><a class="dropdown-item" href="{{ path('app_technician_dashboard') }}">Tableau de bord</a></li>
+                                        <li><a class="dropdown-item" href="{{ path('app_technician_tickets') }}">Tickets assignes</a></li>
                                     </ul>
                                 </li>
                             {% else %}
                                 <li class="nav-item">
-                                    <a class="nav-link" href="{{ path('app_ticket_index') }}">My Tickets</a>
+                                    <a class="nav-link" href="{{ path('app_ticket_index') }}">Mes tickets</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" href="{{ path('app_ticket_create') }}">New Ticket</a>
+                                    <a class="nav-link" href="{{ path('app_ticket_create') }}">Nouveau ticket</a>
                                 </li>
                             {% endif %}
                             <li class="nav-item dropdown ms-lg-2">
@@ -283,15 +283,15 @@
                                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
                                     <li><span class="dropdown-item-text muted-label">{{ app.user.email }}</span></li>
                                     <li><hr class="dropdown-divider"></li>
-                                    <li><a class="dropdown-item" href="{{ path('app_logout') }}">Logout</a></li>
+                                    <li><a class="dropdown-item" href="{{ path('app_logout') }}">Deconnexion</a></li>
                                 </ul>
                             </li>
                         {% else %}
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ path('app_login') }}">Login</a>
+                                <a class="nav-link" href="{{ path('app_login') }}">Connexion</a>
                             </li>
                             <li class="nav-item ms-lg-2">
-                                <a class="btn btn-sm btn-light" href="{{ path('app_register') }}">Register</a>
+                                <a class="btn btn-sm btn-light" href="{{ path('app_register') }}">Inscription</a>
                             </li>
                         {% endif %}
                     </ul>
@@ -303,21 +303,21 @@
             {% for message in app.flashes('success') %}
                 <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
                     {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
                 </div>
             {% endfor %}
 
             {% for message in app.flashes('warning') %}
                 <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert">
                     {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
                 </div>
             {% endfor %}
 
             {% for message in app.flashes('error') %}
                 <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
                     {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
                 </div>
             {% endfor %}
 
