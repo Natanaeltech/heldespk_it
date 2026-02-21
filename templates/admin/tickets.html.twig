@@ -18,6 +18,7 @@
         <p class="mb-0 muted-label">Aucun ticket trouve.</p>
     </section>
 {% else %}
+    {% set technicians_list = technicians|default([]) %}
     <section class="surface-card table-shell p-0">
         <div class="table-responsive">
             <table class="table table-hover table-modern align-middle">
@@ -70,34 +71,47 @@
                                 </div>
                             </td>
                         </tr>
-
-                        <div class="modal fade" id="assignModal{{ ticket.id }}" tabindex="-1" aria-hidden="true">
-                            <div class="modal-dialog">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title">Assigner le ticket #{{ ticket.id }}</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-                                    </div>
-                                    <form method="POST" action="{{ path('app_admin_assign_ticket', {id: ticket.id}) }}">
-                                        <div class="modal-body">
-                                            <label for="technician_id_{{ ticket.id }}" class="form-label">Technicien</label>
-                                            <select class="form-select" id="technician_id_{{ ticket.id }}" name="technician_id" required>
-                                                <option value="">Selectionner un technicien</option>
-                                            </select>
-                                            <p class="muted-label mt-2 mb-0">Ajoutez ici les options de techniciens depuis votre source de donnees.</p>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Annuler</button>
-                                            <button type="submit" class="btn btn-brand">Assigner le ticket</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
     </section>
+
+    {% for ticket in tickets %}
+        {% if not ticket.assignedTo %}
+            <div class="modal fade" id="assignModal{{ ticket.id }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Assigner le ticket #{{ ticket.id }}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                        </div>
+                        <form method="POST" action="{{ path('app_admin_assign_ticket', {id: ticket.id}) }}">
+                            <div class="modal-body">
+                                <label for="technician_id_{{ ticket.id }}" class="form-label">Technicien</label>
+                                <select class="form-select" id="technician_id_{{ ticket.id }}" name="technician_id" required {% if technicians_list is empty %}disabled{% endif %}>
+                                    {% if technicians_list is empty %}
+                                        <option value="">Aucun technicien disponible</option>
+                                    {% else %}
+                                        <option value="">Selectionner un technicien</option>
+                                        {% for technician in technicians_list %}
+                                            <option value="{{ technician.id }}">{{ technician.name }} ({{ technician.email }})</option>
+                                        {% endfor %}
+                                    {% endif %}
+                                </select>
+                                {% if technicians_list is empty %}
+                                    <p class="text-danger mt-2 mb-0">Aucun compte technicien n'est disponible pour l'assignation.</p>
+                                {% endif %}
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Annuler</button>
+                                <button type="submit" class="btn btn-brand" {% if technicians_list is empty %}disabled{% endif %}>Assigner le ticket</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
 {% endif %}
 {% endblock %}

@@ -36,14 +36,19 @@ class AdminController extends AbstractController
     }
 
     #[Route('/tickets', name: 'app_admin_tickets')]
-    public function tickets(TicketRepository $ticketRepository): Response
+    public function tickets(TicketRepository $ticketRepository, UserRepository $userRepository): Response
     {
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
 
         $tickets = $ticketRepository->findAll();
+        $technicians = array_values(array_filter(
+            $userRepository->findAll(),
+            static fn (User $user): bool => in_array('ROLE_TECHNICIAN', $user->getRoles(), true)
+        ));
 
         return $this->render('admin/tickets.html.twig', [
             'tickets' => $tickets,
+            'technicians' => $technicians,
         ]);
     }
 
