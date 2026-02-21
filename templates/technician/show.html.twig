@@ -1,0 +1,78 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Ticket #{{ ticket.id }} - Technician - Heldespk IT{% endblock %}
+
+{% block body %}
+<section class="surface-card p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+            <p class="text-uppercase small fw-semibold text-secondary mb-2">Assigned Ticket #{{ ticket.id }}</p>
+            <h1 class="mb-2">{{ ticket.title }}</h1>
+            <p class="muted-label mb-0">Created on {{ ticket.createdAt|date('d/m/Y H:i') }}</p>
+        </div>
+        <div class="d-flex flex-column align-items-start align-items-lg-end gap-2">
+            <span class="badge text-bg-primary">{{ ticket.status|replace({'_': ' '}) }}</span>
+            {% if ticket.priority == 'high' %}
+                <span class="badge text-bg-danger">High priority</span>
+            {% elseif ticket.priority == 'medium' %}
+                <span class="badge text-bg-warning">Medium priority</span>
+            {% else %}
+                <span class="badge text-bg-success">{{ ticket.priority|capitalize }} priority</span>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="surface-card p-4 mb-4">
+    <h2 class="h5 mb-3">Description</h2>
+    <p class="mb-0">{{ ticket.description }}</p>
+</section>
+
+<section class="surface-card form-shell p-4 mb-4">
+    <h2 class="h5 mb-3">Update Status</h2>
+    <form method="POST" action="{{ path('app_technician_update_status', {id: ticket.id}) }}" class="row g-3 align-items-end">
+        <div class="col-12 col-md-4">
+            <label for="status" class="form-label">Status</label>
+            <select id="status" name="status" class="form-select" required>
+                <option value="open" {% if ticket.status == 'open' %}selected{% endif %}>Open</option>
+                <option value="in_progress" {% if ticket.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                <option value="closed" {% if ticket.status == 'closed' %}selected{% endif %}>Closed</option>
+            </select>
+        </div>
+        <div class="col-12 col-md-auto">
+            <button type="submit" class="btn btn-brand">Save Status</button>
+        </div>
+    </form>
+</section>
+
+<section class="surface-card p-4 mb-4">
+    <h2 class="h5 mb-3">Comments ({{ ticket.comments|length }})</h2>
+    {% if ticket.comments|length > 0 %}
+        <div class="d-grid gap-3">
+            {% for comment in ticket.comments %}
+                <article class="card-modern p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <strong>Comment</strong>
+                        <small class="muted-label">{{ comment.createdAt|date('d/m/Y H:i') }}</small>
+                    </div>
+                    <p class="mb-0">{{ comment.content }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted-label mb-0">No comments yet.</p>
+    {% endif %}
+</section>
+
+<section class="surface-card form-shell p-4 mb-4">
+    <h2 class="h5 mb-3">Add a Comment</h2>
+    <form method="POST" action="{{ path('app_technician_add_comment', {id: ticket.id}) }}" class="d-grid gap-3">
+        <textarea class="form-control" name="content" rows="4" placeholder="Write your update..." required></textarea>
+        <div>
+            <button type="submit" class="btn btn-brand">Post Comment</button>
+        </div>
+    </form>
+</section>
+
+<a href="{{ path('app_technician_tickets') }}" class="btn btn-outline-secondary">Back to Assigned Tickets</a>
+{% endblock %}

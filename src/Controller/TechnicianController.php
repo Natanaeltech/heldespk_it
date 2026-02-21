@@ -20,8 +20,8 @@ class TechnicianController extends AbstractController
         $this->denyAccessUnlessGranted('ROLE_TECHNICIAN');
 
         $user = $this->getUser();
-        $assignedTickets = $ticketRepository->findBy(['assigned_to' => $user]);
-        $openAssignedTickets = $ticketRepository->findBy(['assigned_to' => $user, 'status' => 'open']);
+        $assignedTickets = $ticketRepository->findAssignedToUser($user);
+        $openAssignedTickets = $ticketRepository->findAssignedToUser($user, 'open');
 
         return $this->render('technician/dashboard.html.twig', [
             'assigned_tickets' => $assignedTickets,
@@ -35,7 +35,7 @@ class TechnicianController extends AbstractController
         $this->denyAccessUnlessGranted('ROLE_TECHNICIAN');
 
         $user = $this->getUser();
-        $tickets = $ticketRepository->findBy(['assigned_to' => $user], ['createdAt' => 'DESC']);
+        $tickets = $ticketRepository->findAssignedToUser($user);
 
         return $this->render('technician/tickets.html.twig', [
             'tickets' => $tickets,

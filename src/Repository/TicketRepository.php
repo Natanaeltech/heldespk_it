@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Ticket;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -57,5 +58,26 @@ class TicketRepository extends ServiceEntityRepository
     public function findByStatus(string $status): array
     {
         return $this->findBy(['status' => $status], ['createdAt' => 'DESC']);
+    }
+
+    /**
+     * @return Ticket[]
+     */
+    public function findAssignedToUser(User $user, ?string $status = null): array
+    {
+        $qb = $this->createQueryBuilder('ticket')
+            ->innerJoin('ticket.author', 'author')
+            ->addSelect('author')
+            ->where('ticket.assignedTo = :user')
+            ->setParameter('user', $user)
+            ->orderBy('ticket.createdAt', 'DESC');
+
+        if ($status !== null) {
+            $qb
+                ->andWhere('ticket.status = :status')
+                ->setParameter('status', $status);
+        }
+
+        return $qb->getQuery()->getResult();
     }
 }
