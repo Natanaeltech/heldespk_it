@@ -1,0 +1,61 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Technician Dashboard - Heldespk IT{% endblock %}
+
+{% block body %}
+<section class="surface-card p-4 mb-4 section-header">
+    <h1>Technician Dashboard</h1>
+    <p>Track assigned incidents and keep ticket progress up to date.</p>
+</section>
+
+<section class="row g-3 mb-4">
+    <div class="col-md-6">
+        <article class="metric-card h-100">
+            <p class="metric-label">Assigned Tickets</p>
+            <p class="metric-value">{{ assigned_tickets|length }}</p>
+        </article>
+    </div>
+    <div class="col-md-6">
+        <article class="metric-card h-100">
+            <p class="metric-label">Open Tickets</p>
+            <p class="metric-value">{{ open_assigned_tickets|length }}</p>
+        </article>
+    </div>
+</section>
+
+<section class="surface-card p-4 mb-4">
+    <h2 class="h5 mb-3">Recent Assigned Tickets</h2>
+    {% if assigned_tickets|length > 0 %}
+        <div class="row g-3">
+            {% for ticket in assigned_tickets|slice(0, 5) %}
+                <div class="col-lg-6">
+                    <article class="card-modern h-100 p-3 d-flex flex-column">
+                        <h3 class="h6 mb-2">{{ ticket.title }}</h3>
+                        <p class="small text-muted mb-3">
+                            {{ ticket.description|length > 100 ? ticket.description|slice(0, 100) ~ '...' : ticket.description }}
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="badge text-bg-primary">{{ ticket.status|replace({'_': ' '}) }}</span>
+                            {% if ticket.priority == 'high' %}
+                                <span class="badge text-bg-danger">High priority</span>
+                            {% elseif ticket.priority == 'medium' %}
+                                <span class="badge text-bg-warning">Medium priority</span>
+                            {% else %}
+                                <span class="badge text-bg-success">{{ ticket.priority|capitalize }} priority</span>
+                            {% endif %}
+                        </div>
+                        <small class="muted-label mb-3">Author: {{ ticket.author.name }}</small>
+                        <div class="mt-auto">
+                            <a href="{{ path('app_technician_show_ticket', {id: ticket.id}) }}" class="btn btn-sm btn-outline-primary">View and Reply</a>
+                        </div>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted-label mb-0">No tickets assigned yet.</p>
+    {% endif %}
+</section>
+
+<a href="{{ path('app_technician_tickets') }}" class="btn btn-brand">View All Assigned Tickets</a>
+{% endblock %}

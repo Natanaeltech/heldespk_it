@@ -1,0 +1,57 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Edit User - Heldespk IT{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <section class="surface-card form-shell p-4 p-lg-5">
+            <header class="section-header mb-4">
+                <h1>Edit User</h1>
+                <p>Update profile details, role permissions and password.</p>
+            </header>
+
+            <form method="POST" class="d-grid gap-3">
+                <div class="alert alert-light border mb-0">
+                    <strong>User ID:</strong> {{ user.id }}<br>
+                    <strong>Created:</strong> N/A
+                </div>
+
+                <div>
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
+                </div>
+
+                <div>
+                    <label for="name" class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="name" name="name" value="{{ user.name }}" required>
+                </div>
+
+                <div>
+                    <label for="password" class="form-label">Password (optional)</label>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Leave blank to keep current password">
+                    <small class="text-muted">Only fill this field if you want to change password.</small>
+                </div>
+
+                <div>
+                    <label for="role" class="form-label">Role</label>
+                    <select class="form-select" id="role" name="role" required>
+                        <option value="ROLE_USER" {% if 'ROLE_USER' in user.roles %}selected{% endif %}>Client / User</option>
+                        <option value="ROLE_TECHNICIAN" {% if 'ROLE_TECHNICIAN' in user.roles %}selected{% endif %}>Technician</option>
+                        <option value="ROLE_ADMIN" {% if 'ROLE_ADMIN' in user.roles %}selected{% endif %}>Administrator</option>
+                    </select>
+                </div>
+
+                <div class="alert alert-warning mb-0">
+                    Role changes apply on the next sign in.
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 pt-2">
+                    <button type="submit" class="btn btn-brand">Save Changes</button>
+                    <a href="{{ path('app_admin_users') }}" class="btn btn-soft">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+{% endblock %}

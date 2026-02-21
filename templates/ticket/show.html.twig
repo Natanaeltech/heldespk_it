@@ -1,0 +1,75 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ ticket.title }} - Heldespk IT{% endblock %}
+
+{% block body %}
+<section class="surface-card p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+            <p class="text-uppercase small fw-semibold text-secondary mb-2">Ticket #{{ ticket.id }}</p>
+            <h1 class="mb-2">{{ ticket.title }}</h1>
+            <p class="muted-label mb-0">Created by {{ ticket.author.name }} on {{ ticket.createdAt|date('d/m/Y H:i') }}</p>
+        </div>
+        <div class="d-flex flex-column align-items-start align-items-lg-end gap-2">
+            <span class="badge text-bg-primary">{{ ticket.status|replace({'_': ' '}) }}</span>
+            {% if ticket.priority == 'high' %}
+                <span class="badge text-bg-danger">High priority</span>
+            {% elseif ticket.priority == 'medium' %}
+                <span class="badge text-bg-warning">Medium priority</span>
+            {% else %}
+                <span class="badge text-bg-success">{{ ticket.priority|capitalize }} priority</span>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="surface-card p-4 mb-4">
+    <h2 class="h5 mb-3">Description</h2>
+    <p class="mb-0">{{ ticket.description }}</p>
+</section>
+
+<section class="d-flex flex-wrap gap-2 mb-4">
+    {% if app.user and app.user.id == ticket.author.id %}
+        <a href="{{ path('app_ticket_edit', {id: ticket.id}) }}" class="btn btn-soft">Edit</a>
+        <form method="POST" action="{{ path('app_ticket_delete', {id: ticket.id}) }}" class="d-inline">
+            <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Delete this ticket?')">Delete</button>
+        </form>
+    {% endif %}
+    <a href="{{ path('app_ticket_index') }}" class="btn btn-outline-secondary">Back to Tickets</a>
+</section>
+
+<section class="surface-card p-4 mb-4">
+    <h2 class="h5 mb-3">Comments ({{ ticket.comments|length }})</h2>
+    {% if ticket.comments|length > 0 %}
+        <div class="d-grid gap-3">
+            {% for comment in ticket.comments %}
+                <article class="card-modern p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <strong>{{ comment.author.name }}</strong>
+                        <small class="muted-label">{{ comment.createdAt|date('d/m/Y H:i') }}</small>
+                    </div>
+                    <p class="mb-0">{{ comment.content }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted-label mb-0">No comments yet.</p>
+    {% endif %}
+</section>
+
+{% if app.user %}
+    <section class="surface-card form-shell p-4">
+        <h2 class="h5 mb-3">Add a Comment</h2>
+        <form method="POST" action="{{ path('app_ticket_add_comment', {id: ticket.id}) }}" class="d-grid gap-3">
+            <textarea class="form-control" name="content" rows="4" placeholder="Write your comment..." required></textarea>
+            <div>
+                <button type="submit" class="btn btn-brand">Post Comment</button>
+            </div>
+        </form>
+    </section>
+{% else %}
+    <div class="alert alert-info">
+        <a href="{{ path('app_login') }}">Login</a> to add a comment.
+    </div>
+{% endif %}
+{% endblock %}

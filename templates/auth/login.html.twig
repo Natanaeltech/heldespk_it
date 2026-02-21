@@ -1,0 +1,41 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Login - Heldespk IT{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-5">
+        <section class="surface-card form-shell p-4 p-lg-5">
+            <h1 class="h3 mb-2">Welcome back</h1>
+            <p class="muted-label mb-4">Sign in to access your support workspace.</p>
+
+            {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            <form method="post" class="d-grid gap-3">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <div>
+                    <label for="inputEmail" class="form-label">Email</label>
+                    <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" autocomplete="email" required autofocus>
+                </div>
+
+                <div>
+                    <label for="inputPassword" class="form-label">Password</label>
+                    <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn btn-brand mt-2">Sign In</button>
+            </form>
+
+            <p class="mb-0 mt-4 muted-label">
+                No account yet?
+                <a href="{{ path('app_register') }}" class="link-primary">Create one now</a>.
+            </p>
+        </section>
+    </div>
+</div>
+{% endblock %}

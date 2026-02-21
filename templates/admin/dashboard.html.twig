@@ -1,0 +1,54 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Admin Dashboard - Heldespk IT{% endblock %}
+
+{% block body %}
+<section class="surface-card p-4 mb-4 section-header">
+    <h1>Admin Dashboard</h1>
+    <p>Overview of tickets, user accounts and operational workload.</p>
+</section>
+
+<section class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+        <article class="metric-card h-100">
+            <p class="metric-label">Total Tickets</p>
+            <p class="metric-value">{{ total_tickets }}</p>
+        </article>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <article class="metric-card h-100">
+            <p class="metric-label">Open Tickets</p>
+            <p class="metric-value">{{ open_tickets }}</p>
+        </article>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <article class="metric-card h-100">
+            <p class="metric-label">Closed Tickets</p>
+            <p class="metric-value">{{ closed_tickets }}</p>
+        </article>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <article class="metric-card h-100">
+            <p class="metric-label">Total Users</p>
+            <p class="metric-value">{{ total_users }}</p>
+        </article>
+    </div>
+</section>
+
+<section class="row g-3">
+    <div class="col-lg-6">
+        <article class="card-modern h-100 p-4">
+            <h2 class="h5 mb-2">Ticket Management</h2>
+            <p class="muted-label mb-3">Review all tickets, status and assignment progress.</p>
+            <a href="{{ path('app_admin_tickets') }}" class="btn btn-outline-primary">Open Ticket Management</a>
+        </article>
+    </div>
+    <div class="col-lg-6">
+        <article class="card-modern h-100 p-4">
+            <h2 class="h5 mb-2">User Administration</h2>
+            <p class="muted-label mb-3">Create users, update roles and control access.</p>
+            <a href="{{ path('app_admin_users') }}" class="btn btn-outline-primary">Open User Management</a>
+        </article>
+    </div>
+</section>
+{% endblock %}

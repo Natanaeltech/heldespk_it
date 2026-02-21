@@ -1,0 +1,52 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Create User - Heldespk IT{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <section class="surface-card form-shell p-4 p-lg-5">
+            <header class="section-header mb-4">
+                <h1>Create User</h1>
+                <p>Add a new account and assign the appropriate role.</p>
+            </header>
+
+            <form method="POST" class="d-grid gap-3">
+                <div>
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="user@example.com" required>
+                    <small class="text-muted">Email must be unique in the system.</small>
+                </div>
+
+                <div>
+                    <label for="name" class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="name" name="name" placeholder="John Doe" required>
+                </div>
+
+                <div>
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Enter secure password" required>
+                </div>
+
+                <div>
+                    <label for="role" class="form-label">Role</label>
+                    <select class="form-select" id="role" name="role" required>
+                        <option value="ROLE_USER" selected>Client / User</option>
+                        <option value="ROLE_TECHNICIAN">Technician</option>
+                        <option value="ROLE_ADMIN">Administrator</option>
+                    </select>
+                </div>
+
+                <div class="alert alert-info mb-0">
+                    Use strong passwords and assign elevated roles only when necessary.
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 pt-2">
+                    <button type="submit" class="btn btn-brand">Create User</button>
+                    <a href="{{ path('app_admin_users') }}" class="btn btn-soft">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+{% endblock %}
